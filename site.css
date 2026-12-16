@@ -1067,6 +1067,44 @@ p {
   color: var(--muted);
 }
 
+/* About / author */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  align-items: center;
+  gap: 56px;
+}
+
+.about-grid .section-head {
+  margin-bottom: 0;
+}
+
+.author-photo {
+  width: 100%;
+  max-width: 340px;
+  margin: 0;
+}
+
+.author-photo img {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  object-fit: cover;
+}
+
+.author-photo figcaption {
+  margin-top: 0.65rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.about-links {
+  margin-top: 1.75rem;
+}
+
 /* Footer */
 
 .site-footer {
@@ -1163,7 +1201,8 @@ p {
 
   .hero-grid,
   .languages-grid,
-  .faq-grid {
+  .faq-grid,
+  .about-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 40px;
   }
