@@ -1198,6 +1198,21 @@ p {
   margin-top: 0;
 }
 
+.cf-steps {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0 0 2.75rem;
+}
+
+.cf-steps h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.steps .cf-step-hot {
+  border-color: color-mix(in srgb, var(--accent-text) 45%, var(--line));
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
 .cf-group-n {
   display: inline-grid;
   place-items: center;
