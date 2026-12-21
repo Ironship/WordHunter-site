@@ -90,6 +90,25 @@
     });
   }
 
+  // Privacy-first YouTube facade: no third-party iframe until click.
+
+  document.querySelectorAll("[data-youtube-id]").forEach((frame) => {
+    const facade = frame.querySelector(".video-facade");
+    const id = frame.getAttribute("data-youtube-id");
+    if (!facade || !id || !/^[A-Za-z0-9_-]{6,20}$/.test(id)) return;
+    facade.addEventListener("click", (event) => {
+      event.preventDefault();
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+      iframe.title = "Word Hunter 1.2.0 demo video";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      iframe.allowFullscreen = true;
+      frame.replaceChildren(iframe);
+      iframe.focus();
+    });
+  });
+
   // The download for this visitor's system
 
   function detectPlatform() {
@@ -106,7 +125,7 @@
   const PLATFORM_LABELS = {
     windows: ["Download for Windows", "Windows 10 and 11 · Also on macOS, Linux and Android"],
     mac: ["Download for macOS", "Apple Silicon Macs · Also on Windows, Linux and Android"],
-    linux: ["Download for Linux", "Flatpak, AppImage and DEB · Also on Windows, macOS and Android"],
+    linux: ["Download for Linux", "AppImage and DEB · Also on Windows, macOS and Android"],
     android: ["Download for Android", "Word Hunter Pocket APK · Also on Windows, macOS and Linux"],
     ios: ["Get it for your computer", "Not available on iPhone or iPad yet – runs on Windows, macOS, Linux and Android"],
   };

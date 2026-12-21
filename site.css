@@ -1600,3 +1600,123 @@ p {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Native KDE Glass screenshots & privacy-first YouTube facade */
+
+.device-window-glass {
+  border-color: color-mix(in srgb, var(--accent-text) 28%, var(--line));
+  background: transparent;
+}
+
+.video-frame {
+  position: relative;
+  max-width: 960px;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent-text) 32%, var(--line));
+  border-radius: var(--radius);
+  background: #06101c;
+  box-shadow: var(--shadow-lg);
+}
+
+.video-facade {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: #f8fafc;
+  text-decoration: none;
+}
+
+.video-facade img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.84);
+  transition: filter 0.2s, transform 0.25s;
+}
+
+.video-facade:hover img,
+.video-facade:focus-visible img {
+  filter: brightness(0.96);
+  transform: scale(1.015);
+}
+
+.video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border: 2px solid rgba(186, 230, 253, 0.85);
+  border-radius: 50%;
+  background: rgba(9, 20, 34, 0.82);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 0 32px rgba(56, 189, 248, 0.35);
+  color: #f8fafc;
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.video-play svg {
+  width: 34px;
+  height: 34px;
+  margin-left: 4px;
+}
+
+.video-facade:hover .video-play,
+.video-facade:focus-visible .video-play {
+  background: rgba(14, 116, 180, 0.9);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.video-badge {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid rgba(125, 211, 252, 0.55);
+  border-radius: 999px;
+  background: rgba(9, 20, 34, 0.84);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #f0f9ff;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.video-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-note {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .video-play {
+    width: 64px;
+    height: 64px;
+  }
+
+  .video-play svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .video-badge {
+    right: 12px;
+    bottom: 10px;
+    font-size: 0.8rem;
+  }
+}

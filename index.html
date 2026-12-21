@@ -19,7 +19,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="src/web/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="site.css?v=4">
+    <link rel="stylesheet" href="site.css?v=5">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -50,6 +50,7 @@
         </button>
         <nav id="site-nav" class="site-nav" aria-label="Main">
           <a href="#features">Features</a>
+          <a href="#demo">Demo</a>
           <a href="#tour">Tour</a>
           <a href="#languages">Languages</a>
           <a href="#whats-new">What’s new</a>
@@ -68,9 +69,9 @@
       <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <a class="release-badge" href="https://github.com/Ironship/WordHunter/releases/tag/WordHunter1.1.6" data-release-link>
+            <a class="release-badge" href="https://github.com/Ironship/WordHunter/releases/tag/WordHunter1.2.0" data-release-link>
               <span class="release-badge-tag">New</span>
-              <span>Version <span data-version>1.1.6</span> is out</span>
+              <span>Version <span data-version>1.2.0</span> is out</span>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
             </a>
             <h1 id="hero-title">Learn languages by reading what you <span class="mark">love</span>.</h1>
@@ -82,15 +83,15 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
                 <span data-os-label>Download free</span>
               </a>
+              <a class="button button-ghost button-large" href="#demo">Watch demo</a>
               <a class="button button-ghost button-large" href="#tour">Take the tour</a>
             </div>
             <p class="hero-meta" data-os-note>Windows · macOS · Linux · Android — no account, no ads, open source.</p>
           </div>
 
           <div class="hero-media" aria-hidden="true">
-            <div class="device-window">
-              <div class="window-bar"><span></span><span></span><span></span></div>
-              <img src="docs/screenshots/pc-reader.webp" alt="" width="1440" height="900" fetchpriority="high">
+            <div class="device-window device-window-glass">
+              <img src="docs/screenshots/pc-reader.webp" alt="" width="1440" height="810" fetchpriority="high">
             </div>
             <div class="device-phone">
               <img src="docs/screenshots/pocket-flashcards.webp" alt="" width="390" height="844">
@@ -185,8 +186,8 @@
             </article>
             <article class="feature">
               <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg></span>
-              <h3>Comfortable reading</h3>
-              <p>Light and dark themes, adjustable fonts and sizes, the dyslexia-friendly Atkinson Hyperlegible and OpenDyslexic fonts, and read-aloud that keeps the spoken word in view.</p>
+              <h3>Native speed &amp; KDE Glass</h3>
+              <p>Now a standalone GPU-accelerated Rust app (~110 MB RAM) with the translucent KDE Glass theme by default, adjustable opacity, Focus Mode (F11), continuous scrolling, dyslexia-friendly fonts and read-aloud.</p>
             </article>
             <article class="feature">
               <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></span>
@@ -197,7 +198,27 @@
         </div>
       </section>
 
-      <section class="section" id="tour" aria-labelledby="tour-title">
+      <section class="section" id="demo" aria-labelledby="demo-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Video demo</p>
+            <h2 id="demo-title">See Word Hunter 1.2.0 in 53 seconds</h2>
+            <p>A quick tour of the native Rust rewrite and its default translucent KDE Glass theme across Library, Reader, Focus Mode, Flashcards, Graphs and live desktop opacity.</p>
+          </header>
+          <div class="video-frame" data-youtube-id="dNViYSrc1HI">
+            <a class="video-facade" href="https://youtu.be/dNViYSrc1HI" target="_blank" rel="noopener">
+              <img src="docs/screenshots/promo-poster.webp" alt="Word Hunter 1.2.0 KDE Glass demo video preview" width="1280" height="720" loading="lazy">
+              <span class="video-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path class="fill" d="M8 5.5v13l11-6.5z"/></svg>
+              </span>
+              <span class="video-badge">0:53 · Watch on YouTube</span>
+            </a>
+          </div>
+          <p class="video-note">Nothing is loaded from YouTube until you press play.</p>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="tour" aria-labelledby="tour-title">
         <div class="container">
           <header class="section-head">
             <p class="eyebrow">Tour</p>
@@ -212,6 +233,7 @@
               <button type="button" role="tab" id="tab-flashcards" aria-controls="view-flashcards" aria-selected="false" tabindex="-1">Flashcards</button>
               <button type="button" role="tab" id="tab-words" aria-controls="view-words" aria-selected="false" tabindex="-1">Word base</button>
               <button type="button" role="tab" id="tab-progress" aria-controls="view-progress" aria-selected="false" tabindex="-1">Progress</button>
+              <button type="button" role="tab" id="tab-glass" aria-controls="view-glass" aria-selected="false" tabindex="-1">KDE Glass</button>
             </div>
 
             <div class="tour-panel" role="tabpanel" id="view-reader" aria-labelledby="tab-reader">
@@ -220,7 +242,7 @@
                 <p>Underlines show what’s new, what you’re learning and what you already know. Click a word to see its translation, your note and the sentences you saved it from.</p>
               </div>
               <div class="tour-media">
-                <div class="device-window"><div class="window-bar"><span></span><span></span><span></span></div><img src="docs/screenshots/pc-reader.webp" alt="Desktop reader with coloured word underlines and the word panel for the German word Zimmer" width="1440" height="900" loading="lazy"></div>
+                <div class="device-window device-window-glass"><img src="docs/screenshots/pc-reader.webp" alt="Desktop reader in the KDE Glass theme showing highlighted German words and the word panel for der Bahnhof" width="1440" height="810" loading="lazy"></div>
                 <div class="device-phone"><img src="docs/screenshots/pocket-reader.webp" alt="Word Hunter Pocket reader on a phone" width="390" height="844" loading="lazy"></div>
               </div>
             </div>
@@ -231,19 +253,19 @@
                 <p>Your books, articles, subtitles and scanned PDFs in one place, each with its own progress. Built-in stories and A1–B2 course books get you started in every language.</p>
               </div>
               <div class="tour-media">
-                <div class="device-window"><div class="window-bar"><span></span><span></span><span></span></div><img src="docs/screenshots/pc-library.webp" alt="Desktop library with book cards, reading progress and the import panel" width="1440" height="900" loading="lazy"></div>
-                <div class="device-phone"><img src="docs/screenshots/pocket-library.webp" alt="Word Hunter Pocket library on a phone" width="390" height="844" loading="lazy"></div>
+                <div class="device-window device-window-glass"><img src="docs/screenshots/pc-library.webp" alt="Desktop library in KDE Glass with book covers, reading progress bars and the import panel" width="1440" height="810" loading="lazy" fetchpriority="low"></div>
+                <div class="device-phone"><img src="docs/screenshots/pocket-library.webp" alt="Word Hunter Pocket library on a phone" width="390" height="844" loading="lazy" fetchpriority="low"></div>
               </div>
             </div>
 
             <div class="tour-panel" role="tabpanel" id="view-flashcards" aria-labelledby="tab-flashcards">
               <div class="tour-caption">
                 <h3>Flashcards</h3>
-                <p>Review what’s due with the original sentence as a hint. Reveal, rate and move on – with the keyboard on desktop or a tap on your phone.</p>
+                <p>Review what’s due with the original sentence as a hint. Reveal, rate and move on – with the keyboard on desktop or swipe gestures on your phone.</p>
               </div>
               <div class="tour-media">
-                <div class="device-window"><div class="window-bar"><span></span><span></span><span></span></div><img src="docs/screenshots/pc-flashcards.webp" alt="Desktop flashcard review showing a German word with its example sentence" width="1440" height="900" loading="lazy"></div>
-                <div class="device-phone"><img src="docs/screenshots/pocket-flashcards.webp" alt="Word Hunter Pocket flashcard review on a phone" width="390" height="844" loading="lazy"></div>
+                <div class="device-window device-window-glass"><img src="docs/screenshots/pc-flashcards.webp" alt="Desktop flashcard review in KDE Glass showing a revealed German word, example sentence and SM-2 rating buttons" width="1440" height="810" loading="lazy" fetchpriority="low"></div>
+                <div class="device-phone"><img src="docs/screenshots/pocket-flashcards.webp" alt="Word Hunter Pocket flashcard review on a phone" width="390" height="844" loading="lazy" fetchpriority="low"></div>
               </div>
             </div>
 
@@ -253,7 +275,7 @@
                 <p>Every word you save, with its status, translation and example. Filter by book or status, fix a typo without losing progress, and export whenever you like.</p>
               </div>
               <div class="tour-media tour-media-wide">
-                <div class="device-window"><div class="window-bar"><span></span><span></span><span></span></div><img src="docs/screenshots/pc-word-base.webp" alt="Vocabulary list with German words, their status, translation and example sentence" width="1440" height="900" loading="lazy"></div>
+                <div class="device-window device-window-glass"><img src="docs/screenshots/pc-word-base.webp" alt="Vocabulary list in KDE Glass with German words, their status, translation and example sentence" width="1440" height="810" loading="lazy" fetchpriority="low"></div>
               </div>
             </div>
 
@@ -263,15 +285,25 @@
                 <p>See your review activity, what’s due over the next 30 days and how your vocabulary grows towards the next CEFR level.</p>
               </div>
               <div class="tour-media">
-                <div class="device-window"><div class="window-bar"><span></span><span></span><span></span></div><img src="docs/screenshots/pc-graphs.webp" alt="Desktop progress charts with a review heatmap and vocabulary growth by CEFR level" width="1440" height="900" loading="lazy"></div>
-                <div class="device-phone"><img src="docs/screenshots/pocket-graphs.webp" alt="Word Hunter Pocket progress charts on a phone" width="390" height="844" loading="lazy"></div>
+                <div class="device-window device-window-glass"><img src="docs/screenshots/pc-graphs.webp" alt="Desktop progress charts in KDE Glass with a 52-week review heatmap and CEFR A2 vocabulary growth curve" width="1440" height="810" loading="lazy" fetchpriority="low"></div>
+                <div class="device-phone"><img src="docs/screenshots/pocket-graphs.webp" alt="Word Hunter Pocket progress charts on a phone" width="390" height="844" loading="lazy" fetchpriority="low"></div>
+              </div>
+            </div>
+
+            <div class="tour-panel" role="tabpanel" id="view-glass" aria-labelledby="tab-glass">
+              <div class="tour-caption">
+                <h3>KDE Glass and settings</h3>
+                <p>Tune panel and desktop window opacity live, pick between Plasma Aurora, Ocean and Dusk atmospheres, inspect the active GPU renderer, or switch to Familiar, Classic or Pixel Art anytime.</p>
+              </div>
+              <div class="tour-media tour-media-wide">
+                <div class="device-window device-window-glass"><img src="docs/screenshots/pc-settings-glass.webp" alt="Word Hunter settings showing KDE Glass theme controls, atmosphere selector and live window opacity slider at 22%" width="1440" height="810" loading="lazy" fetchpriority="low"></div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="section section-alt" id="science" aria-labelledby="science-title">
+      <section class="section" id="science" aria-labelledby="science-title">
         <div class="container">
           <header class="section-head">
             <p class="eyebrow">Why it works</p>
@@ -304,7 +336,7 @@
         </div>
       </section>
 
-      <section class="section" id="languages" aria-labelledby="languages-title">
+      <section class="section section-alt" id="languages" aria-labelledby="languages-title">
         <div class="container languages-grid">
           <header class="section-head section-head-left">
             <p class="eyebrow">Languages</p>
@@ -330,13 +362,26 @@
         </div>
       </section>
 
-      <section class="section section-alt" id="whats-new" aria-labelledby="whats-new-title">
+      <section class="section" id="whats-new" aria-labelledby="whats-new-title">
         <div class="container">
           <header class="section-head">
             <p class="eyebrow">What’s new</p>
             <h2 id="whats-new-title">Recent releases</h2>
           </header>
           <div class="releases">
+            <article class="release-card">
+              <header>
+                <h3>Word Hunter 1.2.0</h3>
+                <p class="release-meta"><time datetime="2026-12-21">21 December 2026</time> — Major native release</p>
+              </header>
+              <ul>
+                <li><strong>Standalone native Rust app.</strong> GPU-accelerated rendering (DirectX 12, Vulkan, Metal, OpenGL fallback) replaces WebView2/WebKitGTK for instant startup and ~110 MB RAM usage.</li>
+                <li><strong>KDE Glass default theme.</strong> Frosted translucency over Plasma Aurora, Ocean or Dusk atmospheres with live panel and desktop window opacity sliders.</li>
+                <li><strong>Focus Mode, continuous reading &amp; polish.</strong> Smooth KDE-style collapsible sidebar, integrated word-panel toggle, F11 Focus Mode, selectable underline styles, PDF OCR page overlays and Android touch gestures.</li>
+                <li><strong>Seamless desktop compatibility.</strong> Reads and updates your existing Word Hunter library directly with instant single-record background saves.</li>
+              </ul>
+              <a class="text-link" href="https://github.com/Ironship/WordHunter/releases/tag/WordHunter1.2.0">Full release notes</a>
+            </article>
             <article class="release-card">
               <header>
                 <h3>Word Hunter 1.1.6</h3>
@@ -349,30 +394,16 @@
               </ul>
               <a class="text-link" href="https://github.com/Ironship/WordHunter/releases/tag/WordHunter1.1.6">Full release notes</a>
             </article>
-            <article class="release-card">
-              <header>
-                <h3>Word Hunter 1.1.0</h3>
-                <p class="release-meta"><time datetime="2026-08-29">29 August 2026</time> · Feature release</p>
-              </header>
-              <ul>
-                <li><strong>World of Warcraft vocabulary.</strong> Import the words you collect in quests with the WordHunterWoW addon, with your meanings, notes and the quest sentence.</li>
-                <li><strong>Edit saved words.</strong> Correct a word without losing its progress, notes or examples.</li>
-                <li><strong>Reading comfort.</strong> Dyslexia-friendly fonts, read-aloud that follows the spoken word, and a shuffle button for today’s flashcards.</li>
-                <li><strong>Faster start.</strong> Large libraries open in about half the time.</li>
-              </ul>
-              <a class="text-link" href="https://github.com/Ironship/WordHunter/releases/tag/WordHunter1.1.0">Full release notes</a>
-            </article>
           </div>
         </div>
       </section>
 
-      <section class="section" id="download" aria-labelledby="download-title">
+      <section class="section section-alt" id="download" aria-labelledby="download-title">
         <div class="container">
           <header class="section-head">
             <p class="eyebrow">Download</p>
-            <h2 id="download-title">Get Word Hunter <span data-version>1.1.6</span></h2>
-            <p>Free on every platform. All downloads come straight from the official <a href="https://github.com/Ironship/WordHunter/releases/tag/WordHunter1.1.6" data-release-link>GitHub release</a>.</p>
-            <p class="small muted">Trying the next version early? The <a href="https://github.com/Ironship/WordHunter/releases/tag/WordHunter1.2.0-rc.1">Word Hunter 1.2.0 Beta 1</a> prerelease adds the optional Pixel Art theme and privacy choice; the stable release above remains the recommended download.</p>
+            <h2 id="download-title">Get Word Hunter <span data-version>1.2.0</span></h2>
+            <p>Free on every platform. All downloads come straight from the official <a href="https://github.com/Ironship/WordHunter/releases/tag/WordHunter1.2.0" data-release-link>GitHub release</a>.</p>
           </header>
 
           <div class="download-grid">
@@ -402,7 +433,7 @@
                   <p>Apple Silicon (M1 or newer)</p>
                 </div>
               </div>
-              <a class="button button-primary" href="https://github.com/Ironship/WordHunter/releases/download/WordHunter1.1.6/WordHunter-1.1.6-aarch64.dmg" data-asset="dmg">Disk image (.dmg)</a>
+              <a class="button button-primary" href="https://github.com/Ironship/WordHunter/releases/download/WordHunter1.2.0/WordHunter-1.2.0-aarch64.dmg" data-asset="dmg">Disk image (.dmg)</a>
               <details class="note">
                 <summary>Opening it the first time</summary>
                 <p>The app is not notarised by Apple. Drag it to Applications and try to open it once, then choose <strong>Open Anyway</strong> in System Settings → Privacy &amp; Security.</p>
@@ -415,19 +446,16 @@
                 <svg class="platform-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7.5 10 12l-5 4.5M12.5 17H19"/></svg>
                 <div>
                   <h3>Linux</h3>
-                  <p>x86_64 with WebKitGTK 4.1</p>
+                  <p>x86_64 · Native GPU app (no WebKitGTK needed)</p>
                 </div>
               </div>
-              <a class="button button-primary" href="https://github.com/Ironship/WordHunter/releases/latest/download/WordHunter.flatpak">Flatpak bundle</a>
-              <div class="button-row">
-                <a class="button button-ghost" href="https://github.com/Ironship/WordHunter/releases/download/WordHunter1.1.6/WordHunter-1.1.6-x86_64.AppImage" data-asset="appimage">AppImage</a>
-                <a class="button button-ghost" href="https://github.com/Ironship/WordHunter/releases/download/WordHunter1.1.6/word-hunter_1.1.6_amd64.deb" data-asset="deb">DEB</a>
-              </div>
+              <a class="button button-primary" href="https://github.com/Ironship/WordHunter/releases/download/WordHunter1.2.0/WordHunter-1.2.0-x86_64.AppImage" data-asset="appimage">AppImage</a>
+              <a class="button button-ghost" href="https://github.com/Ironship/WordHunter/releases/download/WordHunter1.2.0/word-hunter_1.2.0_amd64.deb" data-asset="deb">DEB package</a>
               <div class="commands">
                 <p>Or use the <a href="https://github.com/Ironship/homebrew-wordhunter">Homebrew tap</a>:</p>
                 <div class="command"><code>brew install --cask Ironship/wordhunter/wordhunter</code></div>
               </div>
-              <p class="small muted">Ubuntu 22.04, Debian 12, Fedora 38 or newer. Local OCR is included.</p>
+              <p class="small muted">Works with Vulkan/OpenGL. System Tesseract/Poppler or PaddleOCR runner used for desktop OCR.</p>
             </article>
 
             <article class="download-card" data-platform="android">
@@ -450,7 +478,7 @@
         </div>
       </section>
 
-      <section class="section section-alt" id="faq" aria-labelledby="faq-title">
+      <section class="section" id="faq" aria-labelledby="faq-title">
         <div class="container faq-grid">
           <header class="section-head section-head-left">
             <p class="eyebrow">FAQ</p>
@@ -486,7 +514,7 @@
         </div>
       </section>
 
-      <section class="section" id="about" aria-labelledby="about-title">
+      <section class="section section-alt" id="about" aria-labelledby="about-title">
         <div class="container">
           <div class="about-grid">
             <figure class="author-photo">
@@ -628,6 +656,6 @@
       </div>
     </footer>
 
-    <script src="site.js" defer></script>
+    <script src="site.js?v=2" defer></script>
   </body>
 </html>
