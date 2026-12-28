@@ -22,7 +22,26 @@
   --radius-sm: 10px;
   --font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, "Cascadia Mono", Menlo, Consolas, monospace;
-  color-scheme: light;
+  color-scheme: light dark;
+  accent-color: var(--accent);
+  scrollbar-color: var(--line) var(--bg);
+}
+
+@supports not (scrollbar-color: auto) {
+  :root {
+    scrollbar-width: auto;
+  }
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--line);
+    border-radius: 6px;
+  }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -642,8 +661,11 @@ p {
 
 .tour-tabs {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: inline proximity;
+  justify-content: flex-start;
   gap: 0.35rem;
   width: fit-content;
   max-width: 100%;
@@ -653,6 +675,11 @@ p {
   border-radius: 999px;
   background: var(--surface);
   box-shadow: var(--shadow-sm);
+  scrollbar-width: none;
+}
+
+.tour-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .tour-tabs[hidden] {
@@ -660,14 +687,18 @@ p {
 }
 
 .tour-tabs button {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
   min-height: 40px;
   padding: 0.45rem 1.1rem;
-  border: 0;
+  border: 1px solid transparent;
   border-radius: 999px;
   background: transparent;
   color: var(--muted);
   font: inherit;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -677,7 +708,16 @@ p {
 
 .tour-tabs button[aria-selected="true"] {
   background: var(--accent);
+  border-color: var(--accent);
   color: var(--on-accent);
+}
+
+.tour-tabs button[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 18% 4px;
+  border-block-end: 2px solid currentColor;
+  opacity: 0.75;
 }
 
 .tour-panel + .tour-panel {
@@ -688,8 +728,12 @@ p {
   margin-top: 0;
 }
 
-.tour-panel[hidden] {
+.tour-panel[hidden]:not([hidden="until-found"]) {
   display: none;
+}
+
+.tour-panel-inner {
+  display: block;
 }
 
 .tour-caption {
@@ -1718,5 +1762,180 @@ p {
     right: 12px;
     bottom: 10px;
     font-size: 0.8rem;
+  }
+}
+
+/* 1.3.x Spotlight highlights & screenshot lightbox */
+
+.spotlight-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.spotlight-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.75rem;
+  border: 1px solid color-mix(in srgb, var(--accent-text) 30%, var(--line));
+  border-radius: var(--radius);
+  background:
+    radial-gradient(380px 180px at 100% 0%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 72%),
+    var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.spotlight-tag {
+  align-self: flex-start;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.spotlight-card h3 {
+  font-size: 1.25rem;
+  font-weight: 750;
+}
+
+.spotlight-card p {
+  color: var(--muted);
+  font-size: 0.97rem;
+}
+
+.spotlight-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding-top: 0.4rem;
+}
+
+.spotlight-pills span {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.76rem;
+}
+
+.about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.75rem;
+}
+
+.shot-zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  position: relative;
+}
+
+.shot-zoom::after {
+  content: "Zoom";
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(8, 21, 32, 0.82);
+  color: #f8fafc;
+  font-size: 0.76rem;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease;
+}
+
+.shot-zoom:hover::after,
+.shot-zoom:focus-visible::after {
+  opacity: 1;
+}
+
+dialog.wh-lightbox {
+  max-width: min(94vw, 1380px);
+  max-height: 92dvh;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+dialog.wh-lightbox[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.wh-lightbox:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.wh-lightbox::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(6, 15, 24, 0.82);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.wh-lb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.wh-lb-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.wh-lb-stage {
+  padding: 0.9rem;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #06101c;
+}
+
+.wh-lb-stage img {
+  max-height: calc(92dvh - 110px);
+  width: auto;
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+.wh-lb-cap {
+  padding: 0.75rem 1.1rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 920px) {
+  .spotlight-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

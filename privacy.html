@@ -7,8 +7,8 @@
     <title>Privacy policy – Word Hunter</title>
     <meta name="description" content="Privacy policy for Word Hunter and Word Hunter Pocket.">
     <link rel="canonical" href="https://ironship.github.io/WordHunter-site/privacy.html">
-    <link rel="icon" href="src/web/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="site.css">
+    <link rel="icon" href="src/web/favicon.svg?v=2" type="image/svg+xml">
+    <link rel="stylesheet" href="site.css?v=6">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -16,10 +16,10 @@
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="index.html" aria-label="Word Hunter home">
-          <img src="src/web/favicon.svg" alt="" width="32" height="32">
+          <img src="src/web/favicon.svg?v=2" alt="" width="32" height="32">
           <span>Word Hunter</span>
         </a>
-        <nav class="site-nav" aria-label="Main">
+        <nav class="site-nav" aria-label="Primary">
           <a href="index.html#features">Features</a>
           <a href="index.html#faq">FAQ</a>
           <a class="button button-small" href="index.html#download">Download</a>
@@ -28,8 +28,8 @@
     </header>
 
     <main id="main" class="legal">
-      <h1>Privacy policy</h1>
-      <p class="updated">Last updated: 15 December 2026</p>
+      <h1 tabindex="-1">Privacy policy</h1>
+      <p class="updated">Last updated: 28 December 2026</p>
 
       <h2>Overview</h2>
       <p>
@@ -38,31 +38,35 @@
 
       <h2>Data stored on your device</h2>
       <p>
-        The apps store your books, imported texts, vocabulary, translations, notes, review history, settings and reading progress locally on your device.
+        The apps store your books, imported texts, rendered PDF pages, vocabulary, translations, notes, review history, settings, optional downloaded offline models and reading progress locally on your device.
       </p>
 
       <h2>Transfers and backups</h2>
       <p>
-        Your data leaves the app only when you export it, for example as a transfer package, a vocabulary export or an Anki file. The file is saved where you choose. If you then keep it in a cloud storage service, that service's privacy terms apply.
+        Your data leaves the app only when you export it, for example as a ZIP transfer package, a vocabulary export or an Anki TSV file. The file is saved where you choose, and saved AI provider API keys are automatically stripped from cross-device transfer packages. If you keep exported files in a cloud storage service, that service’s privacy terms apply.
       </p>
 
-      <h2>Optional online features</h2>
+      <h2>Optional online features &amp; Offline Privacy mode</h2>
       <p>
-        Some features contact third-party services, and only when you use them:
+        On first run the app asks whether online features may be used. Choosing <strong>Stay offline</strong> turns off automatic online translation, online TTS, model downloads and startup update checks; you can flip the two-way Offline Privacy toggle in Settings at any time.
+      </p>
+      <p>
+        When online features are enabled, the app contacts third-party services only when you use the corresponding feature:
       </p>
       <ul>
-        <li>public catalog search and book downloads (Project Gutenberg, Wikipedia, Wikinews), web article import and YouTube caption import;</li>
+        <li>public catalog search and imports (Project Gutenberg, Wikipedia and Wikinews including inline article images, custom web URLs, RSS/Atom feeds, and YouTube discovery, captions or video streams);</li>
+        <li>optional on-demand downloads of SHA-256-verified offline OCR packs (PP-OCRv5/v6, PP-DocLayoutV4) and offline neural translation packs (Mozilla Firefox Translations / Bergamot);</li>
         <li>online dictionaries, online translation and image search;</li>
         <li>online text-to-speech providers;</li>
-        <li>AI explanations, if you turn them on – the word and its sentence are sent to the endpoint you configure.</li>
+        <li>AI explanations, if you turn them on – the word, its sentence and your chosen prompt are sent only to the local (localhost or LAN Wi-Fi) or remote OpenAI-compatible endpoint you configure. Local server auto-detection probes only <code>127.0.0.1</code> on demand without sending any API key.</li>
       </ul>
       <p>
-        The text, word, query or address needed for that feature is sent to the service you selected.
+        Only the text, word, query or address needed for that feature is sent to the service you selected.
       </p>
 
       <h2>Update check</h2>
       <p>
-        On first run the app asks whether online features may be used; choosing the offline preset turns update checks and other online features off. If online features are enabled, the desktop app asks the GitHub API which Word Hunter release is the latest when it starts. The request identifies only the app and its version; none of your books, words or settings are sent. GitHub may log the request under its own privacy statement. You can turn the check off in the update dialog and check manually in Settings at any time.
+        If online features are enabled, the desktop app asks the GitHub API which Word Hunter release is the latest when it starts. The request identifies only the app and its version; none of your books, words or settings are sent. GitHub may log the request under its own privacy statement. You can disable update checks in Settings or via the Offline Privacy toggle at any time.
       </p>
 
       <h2>Advertising and tracking</h2>
@@ -77,12 +81,12 @@
 
       <h2>Deleting your data</h2>
       <p>
-        You can remove books and vocabulary inside the app, clear all local data from the app settings, or uninstall the app. If you exported packages or backups, delete those files as well.
+        You can remove books, vocabulary and downloaded offline model packs inside the app, clear all local data from Settings, or uninstall the app. If you exported packages or backups, delete those files as well.
       </p>
 
       <h2>This website</h2>
       <p>
-        This site is hosted on GitHub Pages. To show the newest version number and download links, the download page asks the GitHub API for the latest release. GitHub may log these requests under its own privacy statement.
+        This site is hosted on GitHub Pages. To show the newest version number and download links, the page asks the GitHub API for the latest release (cached in your browser session). The embedded YouTube demo loads nothing from YouTube until you click play. GitHub may log API requests under its own privacy statement.
       </p>
 
       <h2>Contact</h2>
@@ -95,11 +99,12 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <div class="footer-brand">
-          <img src="src/web/favicon.svg" alt="" width="28" height="28">
+          <img src="src/web/favicon.svg?v=2" alt="" width="28" height="28">
           <span>Word Hunter</span>
         </div>
         <nav class="footer-nav" aria-label="Footer">
           <a href="index.html">Home</a>
+          <a href="https://ironship.github.io/">Aryo Portfolio</a>
           <a href="https://github.com/Ironship/WordHunter">Source code</a>
           <a href="https://github.com/Ironship/WordHunter/releases">All releases</a>
         </nav>
